@@ -8,7 +8,11 @@ Code, results and figures for the paper
 
 BC-GRPO trains an abstractive sketch generator (flan-t5-base) to respect a budget of **true coded bits**: the exact size of each sketch under the SmolLM2-360M arithmetic coder of [SketchCodec](https://github.com/RAMESHDADI/Text-compression/tree/main/SketchCodec). It combines group-relative policy optimisation (GRPO), a KL anchor to the supervised model, one Lagrange multiplier per length level (16, 32, 64 and 128 tokens) updated by dual ascent, and a budget-aware decoding window that prevents length collapse.
 
-![Architecture](figures/Fig2_architecture.png)
+![Policy](figures/Fig2a_policy.png)
+
+![Rate model](figures/Fig2b_rate_model.png)
+
+![Reward and update](figures/Fig2c_reward_update.png)
 
 ## Main results (1,000 CNN/DailyMail test articles, budgets 20% below the supervised model)
 
@@ -38,7 +42,7 @@ BC-GRPO trains an abstractive sketch generator (flan-t5-base) to respect a budge
 | `results/xsum/` | XSum transfer: mean table and significance tests |
 | `results/analysis/` | Mechanism analyses of the paper: full metrics, bit-saving decomposition, difficulty thirds, overshoot sizes |
 | `analysis/paper_tables.py` | Recomputes `results/analysis/` from `results/cnndm/per_output_cnndm.csv` |
-| `figures/` | Figures 1–5 of the paper |
+| `figures/` | Figures 1–5 of the paper; Figure 2 is split into parts (a) policy, (b) rate model and (c) reward and update |
 | `paper/` | Manuscript and highlights |
 
 The per-output files contain metrics and bit counts only. Generated sketches and article text are not redistributed, in keeping with the CNN/DailyMail and XSum licences.
